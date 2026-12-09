@@ -1,0 +1,15 @@
+package AlertClass(
+  nextAlertCount,
+  shouldEscalate
+) where
+
+nextAlertCount :: Bool -> Bit 8 -> Bit 8
+nextAlertCount isAck cnt =
+  if isAck then 0
+  else if cnt == 0xFF then 0xFF
+  else cnt + 1
+
+shouldEscalate :: Bool -> Bit 8 -> Bit 4 -> Bool
+shouldEscalate isFatal newCnt thresh =
+  let th8 :: Bit 8 = zeroExtend (if thresh == 0 then 1 else thresh)
+  in isFatal || (newCnt >= th8)

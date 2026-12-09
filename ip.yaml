@@ -1,0 +1,59 @@
+name: alerthdl
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang:
+- bsv
+- bh
+identity:
+  slug: alerthdl-xirang-bsv
+  display_name: Alert Handler and Escalation Unit
+  summary: OpenTitan alert_handler-inspired regwen-locked alert classifier and sticky fatal escalator in BSV and BH.
+  category: security
+  subcategories:
+  - safety
+  - alert
+  ip_family: alerthdl
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  alerts:
+    type: int
+    default: 4
+    range: [4, 16]
+features:
+  pingTimer:
+    type: bool
+    default: true
+    desc: Enable periodic liveness ping check status flag
+test:
+  unused:
+  - cmd_wr
+  - cmd_wr_val
+  extra:
+  - alerts: 8
+    pingTimer: false
+  - alerts: 16
+    pingTimer: true
+emit:
+- kind: bsv
+  package: Alerthdl
+  module: mkAlerthdl
+  config_type: AlerthdlCfg
+  interface: AlerthdlIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
